@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Tracker - Checkups</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h1>🏥 Health Tracker</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Dashboard</a></li>
+                <li><a href="users.html">Users</a></li>
+                <li><a href="checkups.html" class="active">Checkups</a></li>
+                <li><a href="reports.html">Reports</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h2>Health Checkups</h2>
+            <button class="btn btn-primary" onclick="showAddCheckupForm()">+ Add New Checkup</button>
+        </div>
+
+        <!-- Add Checkup Form -->
+        <div id="addCheckupForm" class="form-container" style="display: none;">
+            <h3>Add New Checkup</h3>
+            <form id="checkupForm">
+                <div class="form-group">
+                    <label for="checkupUserId">Select User *</label>
+                    <select id="checkupUserId" name="userId" required>
+                        <option value="">-- Select User --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="checkupDate">Checkup Date *</label>
+                    <input type="date" id="checkupDate" name="checkupDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="doctorName">Doctor Name</label>
+                    <input type="text" id="doctorName" name="doctorName">
+                </div>
+                <div class="form-group">
+                    <label for="clinicName">Clinic/Hospital Name</label>
+                    <input type="text" id="clinicName" name="clinicName">
+                </div>
+                <div class="form-group">
+                    <label for="notes">Notes</label>
+                    <textarea id="notes" name="notes" rows="3"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-success">Save Checkup</button>
+                    <button type="button" class="btn btn-secondary" onclick="hideAddCheckupForm()">Cancel</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <label for="filterUser">Filter by User:</label>
+            <select id="filterUser" onchange="filterCheckups()">
+                <option value="">All Users</option>
+            </select>
+        </div>
+
+        <!-- Checkups Table -->
+        <div class="section">
+            <h3>All Checkups</h3>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>User ID</th>
+                            <th>Date</th>
+                            <th>Doctor</th>
+                            <th>Clinic</th>
+                            <th>Notes</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="checkupsTable">
+                        <tr>
+                            <td colspan="7" class="loading">Loading checkups...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Test Results Section -->
+        <div id="testResultsSection" class="section" style="display: none;">
+            <h3>Test Results for Checkup #<span id="currentCheckupId"></span></h3>
+            <button class="btn btn-primary btn-sm" onclick="showAddTestForm()">+ Add Test Result</button>
+            
+            <!-- Add Test Result Form -->
+            <div id="addTestForm" class="form-container" style="display: none; margin-top: 15px;">
+                <h4>Add Test Result</h4>
+                <form id="testResultForm">
+                    <input type="hidden" id="testCheckupId" name="checkupId">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="testName">Test Name *</label>
+                            <input type="text" id="testName" name="testName" required 
+                                   placeholder="e.g., Blood Pressure, Sugar, Cholesterol">
+                        </div>
+                        <div class="form-group">
+                            <label for="resultValue">Result Value *</label>
+                            <input type="text" id="resultValue" name="resultValue" required 
+                                   placeholder="e.g., 120/80, 95 mg/dL">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="normalRange">Normal Range</label>
+                            <input type="text" id="normalRange" name="normalRange" 
+                                   placeholder="e.g., 90-120 mg/dL">
+                        </div>
+                        <div class="form-group">
+                            <label for="remarks">Remarks</label>
+                            <input type="text" id="remarks" name="remarks" 
+                                   placeholder="e.g., Normal, High, Low">
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-success btn-sm">Save Test Result</button>
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="hideAddTestForm()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="table-container" style="margin-top: 15px;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Test ID</th>
+                            <th>Test Name</th>
+                            <th>Result Value</th>
+                            <th>Normal Range</th>
+                            <th>Remarks</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="testResultsTable">
+                        <tr>
+                            <td colspan="6">No test results found</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 Health Tracker Application. All rights reserved.</p>
+    </footer>
+
+    <script src="js/checkups.js"></script>
+</body>
+</html>
+

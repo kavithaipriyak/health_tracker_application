@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Tracker - Reports</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h1>🏥 Health Tracker</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Dashboard</a></li>
+                <li><a href="users.html">Users</a></li>
+                <li><a href="checkups.html">Checkups</a></li>
+                <li><a href="reports.html" class="active">Reports</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h2>Health Reports</h2>
+        </div>
+
+        <!-- User Selection -->
+        <div class="section">
+            <h3>Generate Health Report</h3>
+            <div class="form-group">
+                <label for="reportUserId">Select User:</label>
+                <select id="reportUserId" onchange="generateReport()">
+                    <option value="">-- Select User --</option>
+                </select>
+            </div>
+            <p style="color: #666; font-size: 0.9rem; margin-top: 0.5rem;">
+                ℹ️ Generating a report will save it to the database for future reference.
+            </p>
+        </div>
+
+        <!-- Report History -->
+        <div id="reportHistorySection" style="display: none;" class="section">
+            <h3>Report History</h3>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Report ID</th>
+                        <th>Generated Date</th>
+                        <th>Total Checkups</th>
+                        <th>Total Tests</th>
+                        <th>Last Checkup</th>
+                        <th>Alerts</th>
+                    </tr>
+                </thead>
+                <tbody id="reportHistoryTable">
+                    <tr><td colspan="6">No report history available</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Report Container -->
+        <div id="reportContainer" style="display: none;">
+            <!-- User Info -->
+            <div class="section">
+                <h3>User Information</h3>
+                <div class="info-card">
+                    <div class="info-row">
+                        <span class="info-label">Name:</span>
+                        <span id="reportUserName" class="info-value"></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Email:</span>
+                        <span id="reportUserEmail" class="info-value"></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Contact:</span>
+                        <span id="reportUserContact" class="info-value"></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Member Since:</span>
+                        <span id="reportUserJoinDate" class="info-value"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summary Stats -->
+            <div class="section">
+                <h3>Health Summary</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📋</div>
+                        <div class="stat-info">
+                            <h3 id="reportTotalCheckups">0</h3>
+                            <p>Total Checkups</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📅</div>
+                        <div class="stat-info">
+                            <h3 id="reportLastCheckup">N/A</h3>
+                            <p>Last Checkup</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alerts -->
+            <div class="section">
+                <h3>Health Alerts</h3>
+                <div id="reportAlerts" class="alerts-container">
+                    <p>No alerts</p>
+                </div>
+            </div>
+
+            <!-- Recent Checkups -->
+            <div class="section">
+                <h3>Recent Checkups</h3>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Doctor</th>
+                                <th>Clinic</th>
+                                <th>Notes</th>
+                                <th>Tests</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reportCheckupsTable">
+                            <tr>
+                                <td colspan="5">No checkups found</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Test Trends -->
+            <div class="section">
+                <h3>Test Result Trends</h3>
+                <div id="testTrendsContainer">
+                    <p>No test trends available</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 Health Tracker Application. All rights reserved.</p>
+    </footer>
+
+    <script src="js/reports.js"></script>
+</body>
+</html>
+
